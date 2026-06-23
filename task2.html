@@ -1,0 +1,458 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Positioning Tasks</title>
+    <style>
+        :root {
+            font-family: Arial, sans-serif;
+            line-height: 1.5;
+            color: #222;
+            background: #f9f9f9;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        .page-wrapper {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header,
+        main,
+        footer,
+        section {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            margin-bottom: 24px;
+            padding: 20px;
+        }
+
+        header {
+            background: #2f3e64;
+            color: white;
+        }
+
+        h1,
+        h2,
+        h3 {
+            margin-top: 0;
+        }
+
+        .section-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .section-grid > div {
+            flex: 1 1 auto;
+        }
+
+        .static-box,
+        .box1,
+        .box2,
+        .relative-box,
+        .abs-box,
+        .id-card,
+        .gallery,
+        .product,
+        .login-box {
+            border-radius: 12px;
+        }
+
+        .static-box {
+            width: 100px;
+            height: 100px;
+            background: lightblue;
+            margin: 0;
+            position: static;
+        }
+
+        .relative-box {
+            width: 120px;
+            height: 120px;
+            background: coral;
+            position: relative;
+            left: 50px;
+            top: 30px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .box1,
+        .box2 {
+            width: 100px;
+            height: 100px;
+            background: lightgreen;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .box2 {
+            position: relative;
+            left: 100px;
+            top: 50px;
+        }
+
+        .profile-card {
+            width: 220px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            position: relative;
+        }
+
+        .profile-img {
+            width: 80px;
+            position: relative;
+            top: -10px;
+            border-radius: 50%;
+        }
+
+        .navbar {
+            background: #000;
+            color: #fff;
+            padding: 12px;
+            position: relative;
+            border-radius: 8px;
+        }
+
+        .logo {
+            position: relative;
+            left: 20px;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 300px;
+            height: 200px;
+            background: #f0f0f0;
+            position: relative;
+            margin-bottom: 16px;
+            border-radius: 12px;
+        }
+
+        .abs-box {
+            width: 50px;
+            height: 50px;
+            background: red;
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            border-radius: 8px;
+        }
+
+        .cart {
+            position: relative;
+            display: inline-block;
+            font-size: 20px;
+            margin-bottom: 16px;
+        }
+
+        .badge {
+            position: absolute;
+            top: -5px;
+            right: -10px;
+            background: red;
+            color: white;
+            border-radius: 50%;
+            padding: 4px 8px;
+            font-size: 12px;
+        }
+
+        .id-card {
+            width: 220px;
+            border: 1px solid #ccc;
+            position: relative;
+            padding: 12px;
+            margin-bottom: 16px;
+            border-radius: 12px;
+        }
+
+        .id-img {
+            width: 50px;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            border-radius: 6px;
+        }
+
+        .gallery,
+        .product {
+            position: relative;
+            display: inline-block;
+            margin-right: 16px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .gallery img,
+        .product img {
+            width: 150px;
+            display: block;
+        }
+
+        .label,
+        .discount {
+            position: absolute;
+            top: 0;
+            padding: 6px 10px;
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .label {
+            left: 0;
+            background: green;
+            border-bottom-right-radius: 12px;
+        }
+
+        .discount {
+            right: 0;
+            left: auto;
+            background: orange;
+            border-bottom-left-radius: 12px;
+        }
+
+        .login-box {
+            position: relative;
+            width: 220px;
+            margin-bottom: 16px;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 10px 10px 10px 34px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .icon {
+            position: absolute;
+            top: 12px;
+            left: 10px;
+            font-size: 16px;
+        }
+
+        .fixed-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #0d47a1;
+            color: white;
+            padding: 16px 20px;
+            z-index: 1000;
+        }
+
+        .content-offset {
+            margin-top: 96px;
+        }
+
+        .fixed-button,
+        .fixed-whatsapp,
+        .back-top {
+            position: fixed;
+            right: 20px;
+            color: white;
+            padding: 12px 16px;
+            border-radius: 999px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .fixed-button {
+            bottom: 20px;
+            background: #1976d2;
+        }
+
+        .fixed-whatsapp {
+            bottom: 86px;
+            background: #25d366;
+            width: 44px;
+            height: 44px;
+        }
+
+        .back-top {
+            bottom: 150px;
+            background: #000;
+        }
+
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            background: purple;
+            color: white;
+            padding: 12px 16px;
+            z-index: 20;
+            margin-bottom: 16px;
+            border-radius: 8px;
+        }
+
+        .section-title {
+            position: sticky;
+            top: 58px;
+            background: #333;
+            color: white;
+            padding: 10px 12px;
+            margin: 0;
+            z-index: 10;
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+        }
+
+        th,
+        td {
+            border: 1px solid #000;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            position: sticky;
+            top: 0;
+            background: black;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="page-wrapper">
+            <h1>CSS Positioning Tasks</h1>
+            <p>Examples of static, relative, absolute, fixed, and sticky positioning.</p>
+        </div>
+    </header>
+
+    <main class="page-wrapper content-offset">
+        <section>
+            <h2>Part 1: Static</h2>
+            <div class="section-grid">
+                <div class="static-box"></div>
+                <div class="static-box"></div>
+                <div class="static-box"></div>
+            </div>
+            <header>Header</header>
+            <main>Main Content</main>
+            <footer>Footer</footer>
+        </section>
+
+        <section>
+            <h2>Part 2: Relative</h2>
+            <div class="relative-box">Relative</div>
+            <div class="section-grid">
+                <div class="box1">Box 1</div>
+                <div class="box2">Box 2</div>
+            </div>
+            <div class="profile-card">
+                <img class="profile-img" src="https://via.placeholder.com/80" alt="Profile picture">
+                <p>Name: John</p>
+            </div>
+            <div class="navbar">
+                <span class="logo">LOGO</span>
+            </div>
+        </section>
+
+        <section>
+            <h2>Part 3: Absolute</h2>
+            <div class="container">
+                <div class="abs-box"></div>
+            </div>
+            <div class="cart">
+                Cart 🛒
+                <span class="badge">5</span>
+            </div>
+            <div class="id-card">
+                <img class="id-img" src="https://via.placeholder.com/50" alt="ID badge">
+                <p>Student ID</p>
+            </div>
+            <div class="gallery">
+                <img src="https://via.placeholder.com/150" alt="Gallery item">
+                <div class="label">New</div>
+            </div>
+            <div class="product">
+                <img src="https://via.placeholder.com/150" alt="Product image">
+                <div class="discount">20% OFF</div>
+            </div>
+            <div class="login-box">
+                <span class="icon">🔒</span>
+                <input type="password" placeholder="Password">
+            </div>
+        </section>
+
+        <section>
+            <h2>Part 4: Fixed</h2>
+            <p>Scroll down to see fixed elements stay on-screen.</p>
+            <a class="fixed-button" href="#top">Contact Us</a>
+            <a class="fixed-whatsapp" href="https://wa.me/" target="_blank" rel="noreferrer" aria-label="WhatsApp">W</a>
+            <a class="back-top" href="#top">Top</a>
+            <div style="height: 480px;"></div>
+        </section>
+
+        <section>
+            <h2>Part 5: Sticky</h2>
+            <div class="sticky-nav">Sticky Navigation</div>
+            <h3 class="section-title">Section 1</h3>
+            <p>Content for section one.</p>
+            <h3 class="section-title">Section 2</h3>
+            <p>Content for section two.</p>
+            <h3 class="section-title">Section 3</h3>
+            <p>Content for section three.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Marks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>A</td>
+                        <td>90</td>
+                    </tr>
+                    <tr>
+                        <td>B</td>
+                        <td>85</td>
+                    </tr>
+                    <tr>
+                        <td>C</td>
+                        <td>88</td>
+                    </tr>
+                    <tr>
+                        <td>D</td>
+                        <td>92</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <div class="page-wrapper">
+            <p>Example page showing CSS positioning behavior.</p>
+        </div>
+    </footer>
+</body>
+</html>
